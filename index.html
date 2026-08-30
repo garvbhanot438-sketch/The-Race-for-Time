@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Car Clash Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="game-wrapper">
+
+  <!-- Game canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ===================== MAIN MENU ===================== -->
+  <div id="menu-screen" class="overlay">
+    <div class="scanlines"></div>
+    <div class="menu-grid-bg"></div>
+    <div class="menu-content">
+      <p class="eyebrow">ARCADE CIRCUIT // NIGHT CLASS</p>
+      <h1 class="title-glitch" data-text="CAR CLASH COURSE">CAR CLASH COURSE</h1>
+      <p class="subtitle">10 cars. 1 track. 3 laps. Only one crosses first.</p>
+      <div class="menu-buttons">
+        <button id="btn-start" class="neon-btn primary">
+          <span class="btn-index">01</span> START RACE
+        </button>
+        <button id="btn-controls" class="neon-btn">
+          <span class="btn-index">02</span> CONTROLS
+        </button>
+      </div>
+      <p class="menu-footnote">Night Grand Prix &mdash; Circuit 7</p>
+    </div>
+  </div>
+
+  <!-- ===================== CONTROLS SCREEN ===================== -->
+  <div id="controls-screen" class="overlay hidden">
+    <div class="scanlines"></div>
+    <div class="menu-content">
+      <p class="eyebrow">HOW TO DRIVE</p>
+      <h2 class="section-title">CONTROLS</h2>
+      <div class="key-list">
+        <div class="key-row"><span class="key">W</span><span class="key-label">Accelerate</span></div>
+        <div class="key-row"><span class="key">S</span><span class="key-label">Brake / Reverse</span></div>
+        <div class="key-row"><span class="key">A</span><span class="key-label">Steer Left</span></div>
+        <div class="key-row"><span class="key">D</span><span class="key-label">Steer Right</span></div>
+        <div class="key-row"><span class="key nitro-key">N</span><span class="key-label">Nitro Boost</span></div>
+      </div>
+      <button id="btn-back" class="neon-btn primary">BACK</button>
+    </div>
+  </div>
+
+  <!-- ===================== COUNTDOWN ===================== -->
+  <div id="countdown-screen" class="overlay hidden">
+    <div id="countdown-number">3</div>
+  </div>
+
+  <!-- ===================== HUD (during race) ===================== -->
+  <div id="hud" class="hidden">
+    <div class="hud-top-left">
+      <div class="hud-label">POSITION</div>
+      <div class="hud-value" id="hud-position">1<span class="hud-sub">/10</span></div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="hud-label">LAP</div>
+      <div class="hud-value" id="hud-lap">1<span class="hud-sub">/3</span></div>
+    </div>
+
+    <div class="hud-timer" id="hud-timer">00:00.00</div>
+
+    <div class="hud-bottom-left">
+      <div class="speedo">
+        <div class="speedo-value" id="hud-speed">0</div>
+        <div class="speedo-unit">km/h</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div class="nitro-wrap">
+        <div class="hud-label nitro-text">NITRO</div>
+        <div class="nitro-bar-bg">
+          <div class="nitro-bar-fill" id="nitro-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-controls-guide">
+      W / S &mdash; Accelerate / Brake &nbsp;&bull;&nbsp; A / D &mdash; Steering &nbsp;&bull;&nbsp; N &mdash; Nitro
+    </div>
+  </div>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <div id="results-screen" class="overlay hidden">
+    <div class="scanlines"></div>
+    <div class="menu-content">
+      <p class="eyebrow" id="results-eyebrow">RACE COMPLETE</p>
+      <h2 class="section-title" id="results-title">1ST PLACE</h2>
+      <div class="results-stats">
+        <div class="stat-block">
+          <div class="stat-label">FINAL POSITION</div>
+          <div class="stat-value" id="results-position">1 / 10</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">RACE TIME</div>
+          <div class="stat-value" id="results-time">00:00.00</div>
+        </div>
+      </div>
+      <button id="btn-restart" class="neon-btn primary">RESTART RACE</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
